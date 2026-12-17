@@ -2,6 +2,7 @@
 # GitHub Actions でビルドする場合は自動で上書きされます。
 baseURL = "https://example.github.io/appl-microbiology/"
 languageCode = "ja"
+timeZone = "Asia/Tokyo"
 defaultContentLanguage = "ja"
 title = "応用微生物学研究室"
 hasCJKLanguage = true
