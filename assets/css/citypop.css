@@ -232,6 +232,10 @@
 .b-share span{font-weight:700;margin-right:4px}
 .b-share a{padding:4px 14px;border:1.5px solid var(--navy);border-radius:999px;text-decoration:none;color:var(--navy);font-weight:700}
 .b-share a:hover{opacity:1;background:var(--navy);color:#fff}
+.b-share{flex-wrap:wrap}
+.b-share-ig{font:inherit;font-weight:700;padding:4px 14px;border:1.5px solid transparent;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(45deg,#F9A13A,#E1306C 55%,#833AB4)}
+.b-share-ig:hover{filter:brightness(1.08)}
+.b-share-msg{flex-basis:100%;font-weight:400!important;font-size:.8rem;color:var(--lagoon);min-height:1em}
 .b-adjacent{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .b-adjacent a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.5}
 .b-adjacent a.next{text-align:right}

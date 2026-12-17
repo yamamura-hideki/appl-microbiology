@@ -17,7 +17,21 @@
       <a href="https://x.com/intent/post?url={{ .Permalink | urlquery }}&text={{ .Title | urlquery }}" target="_blank" rel="noopener">X</a>
       <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink | urlquery }}" target="_blank" rel="noopener">Facebook</a>
       <a href="https://social-plugins.line.me/lineit/share?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener">LINE</a>
+      <button type="button" class="b-share-ig" data-url="{{ .Permalink }}" data-title="{{ .Title }}">Instagram</button>
+      <span class="b-share-msg" role="status" aria-live="polite"></span>
     </div>
+    <script>
+    /* Instagram には共有用のURLがないため、スマホでは共有メニュー（Instagramを選べる）を開き、
+       パソコンではリンクをコピーして案内を出す */
+    (function(){var b=document.querySelector('.b-share-ig');if(!b)return;var m=document.querySelector('.b-share-msg');
+      function say(t){m.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){m.textContent=''},6000)}
+      b.addEventListener('click',function(){var url=b.dataset.url,title=b.dataset.title;
+        if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+        var done=function(){say('リンクをコピーしました。Instagramのストーリーズやメッセージに貼り付けてください。')};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('このリンクをコピーしてください',url)})}
+        else prompt('このリンクをコピーしてください',url);
+      });})();
+    </script>
     <nav class="b-adjacent">
       {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>← 新しい記事</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
       {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><small>古い記事 →</small>{{ .Title }}</a>{{ end }}
